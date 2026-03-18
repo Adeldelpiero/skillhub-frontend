@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SkillHub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .admin-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            padding: 30px 0;
+            min-height: 80vh;
+        }
+        
+        .admin-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            height: fit-content;
+        }
+        
+        .admin-nav {
+            list-style: none;
+        }
+        
+        .admin-nav li {
+            margin-bottom: 10px;
+        }
+        
+        .admin-nav a {
+            display: block;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .admin-stat {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .admin-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+        
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .user-table th,
+        .user-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .user-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-suspended {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .role-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: #e7f3ff;
+            color: #667eea;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+        
+        .recent-activity {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+       <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">SkillHub</a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="marketplace.html" class="nav-link">Marketplace</a>
+                <a href="messages.html" class="nav-link">Messages</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-header">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <p>Manage the SkillHub platform and community</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="admin-content">
+            
+            <div class="admin-sidebar">
+                <ul class="admin-nav">
+                    <li><a href="#overview" class="active">📊 Overview</a></li>
+                    <li><a href="#users">👥 User Management</a></li>
+                    <li><a href="#content">📝 Content Moderation</a></li>
+                    <li><a href="#projects">💼 Projects & Services</a></li>
+                    <li><a href="#reports">📈 Reports & Analytics</a></li>
+                    <li><a href="#settings">⚙️ System Settings</a></li>
+                </ul>
+            </div>
+            
+            
+            <div>
+            
+                <div class="admin-stats">
+                    <div class="admin-stat">
+                        <div class="stat-value">143</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="stat-value">28</div>
+                        <div class="stat-label">Active Projects</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="stat-value">56</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="stat-value">KSh 284,500</div>
+                        <div class="stat-label">Platform Value</div>
+                    </div>
+                </div>
+
+                
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3>User Management</h3>
+                        <button class="btn btn-primary" onclick="exportUsers()">Export Users</button>
+                    </div>
+                    <div class="recent-activity">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable">
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3>Recent Platform Activity</h3>
+                    </div>
+                    <div class="recent-activity" id="recentActivity">
+                        
+                    </div>
+                </div>
+
+                
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="sendAnnouncement()">📢 Send Announcement</button>
+                        <button class="btn btn-secondary" onclick="viewReports()">📈 View Reports</button>
+                        <button class="btn btn-secondary" onclick="manageSystem()">⚙️ System Settings</button>
+                        <button class="btn btn-secondary" onclick="backupData()">💾 Backup Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            
+            if (!currentUser || currentUser.role !== 'admin') {
+                alert('Access denied. Admin privileges required.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            loadAdminData();
+            
+            
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            });
+        });
+
+        function loadAdminData() {
+            loadUsersTable();
+            loadRecentActivity();
+        }
+
+        function loadUsersTable() {
+            const users = [
+                { name: 'John Doe', email: 'john.doe@mku.ac.ke', role: 'freelancer', department: 'Computer Science', status: 'active', joinDate: '2024-01-15' },
+                { name: 'Sarah Johnson', email: 'sarah.client@mku.ac.ke', role: 'client', department: 'Business Administration', status: 'active', joinDate: '2024-01-10' },
+                { name: 'Mike Designer', email: 'mike.design@mku.ac.ke', role: 'freelancer', department: 'Graphic Design', status: 'active', joinDate: '2024-01-08' },
+                { name: 'Emily Writer', email: 'emily.writer@mku.ac.ke', role: 'freelancer', department: 'Literature', status: 'pending', joinDate: '2024-01-20' },
+                { name: 'David Mobile', email: 'david.mobile@mku.ac.ke', role: 'freelancer', department: 'Software Engineering', status: 'active', joinDate: '2024-01-05' },
+                { name: 'Alex Thompson', email: 'alex.t@mku.ac.ke', role: 'client', department: 'Economics', status: 'suspended', joinDate: '2024-01-12' }
+            ];
+
+            document.getElementById('usersTable').innerHTML = users.map(user => `
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 35px; height: 35px; border-radius: 50%; background: #667eea; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.8rem;">
+                                ${user.name.split(' ').map(n => n[0]).join('')}
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">${user.name}</div>
+                                <div style="color: #666; font-size: 0.8rem;">${user.email}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="role-badge">${user.role}</span></td>
+                    <td>${user.department}</td>
+                    <td>
+                        <span class="status-badge status-${user.status}">
+                            ${user.status.charAt(0).toUpperCase() + user.status.slice(1)}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary btn-small" onclick="viewUser('${user.email}')">View</button>
+                            <button class="btn btn-primary btn-small" onclick="editUser('${user.email}')">Edit</button>
+                            <button class="btn btn-small" style="background: #f8f9fa; color: #666;" onclick="messageUser('${user.email}')">Message</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadRecentActivity() {
+            const activities = [
+                { user: 'John Doe', action: 'completed a website project', time: '2 minutes ago', type: 'project' },
+                { user: 'Sarah Johnson', action: 'posted a new project', time: '15 minutes ago', type: 'project' },
+                { user: 'Mike Designer', action: 'received a 5-star review', time: '1 hour ago', type: 'review' },
+                { user: 'New User', action: 'registered on the platform', time: '2 hours ago', type: 'user' },
+                { user: 'Emily Writer', action: 'updated their profile', time: '3 hours ago', type: 'profile' },
+                { user: 'Tech Club', action: 'posted multiple projects', time: '5 hours ago', type: 'project' }
+            ];
+
+            document.getElementById('recentActivity').innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        ${activity.type === 'project' ? '💼' : 
+                          activity.type === 'review' ? '⭐' : 
+                          activity.type === 'user' ? '👤' : '📝'}
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">${activity.user}</div>
+                        <div style="color: #666; font-size: 0.9rem;">${activity.action}</div>
+                    </div>
+                    <div style="color: #999; font-size: 0.8rem;">${activity.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function viewUser(email) {
+            alert(`Viewing user: ${email}\n\nThis would open the user's full profile and activity history.`);
+        }
+
+        function editUser(email) {
+            alert(`Editing user: ${email}\n\nThis would open the user management form.`);
+        }
+
+        function messageUser(email) {
+            alert(`Messaging user: ${email}\n\nThis would open the messaging interface.`);
+        }
+
+        function exportUsers() {
+            alert('Exporting user data...\n\nThis would generate and download a CSV file with all user information.');
+        }
+
+        function sendAnnouncement() {
+            const message = prompt('Enter announcement message:');
+            if (message) {
+                alert(`Announcement sent to all users:\n\n"${message}"`);
+            }
+        }
+
+        function viewReports() {
+            alert('Opening reports dashboard...\n\nThis would show detailed analytics and platform metrics.');
+        }
+
+        function manageSystem() {
+            alert('Opening system settings...\n\nThis would allow configuration of platform settings and features.');
+        }
+
+        function backupData() {
+            alert('Creating backup...\n\nThis would backup all platform data to secure storage.');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Profile - SkillHub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            padding: 30px 0;
+        }
+        
+        .profile-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            height: fit-content;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 1px solid #e9ecef;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .profile-stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .profile-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .section-header h3 {
+            margin: 0;
+            color: #333;
+            font-size: 1.2rem;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            background: #e7f3ff;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .service-item {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .service-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .service-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .service-description {
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+        
+        .service-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .back-button {
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid #667eea;
+        }
+        
+        .back-button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(-5px);
+        }
+        
+        .contact-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            color: #666;
+        }
+        
+        .contact-icon {
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+            max-width: 400px;
+            border-left: 4px solid;
+        }
+
+        .notification.info {
+            border-left-color: #667eea;
+        }
+
+        .notification.info .notification-icon {
+            background: #667eea;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .notification-message {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .notification-close {
+            cursor: pointer;
+            color: #999;
+            font-size: 1.2rem;
+            padding: 4px;
+        }
+
+        .notification-close:hover {
+            color: #333;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">SkillHub</a>
+            <div class="nav-links">
+                <a href="marketplace.html" class="nav-link">← Back to Marketplace</a>
+                <a href="profile.html" class="nav-link">My Profile</a>
+                <button onclick="logout()" class="btn btn-secondary">Logout</button>
+            </div>  
+        </div>
+    </nav>
+
+    <div class="profile-header">
+        <div class="container">
+            <a href="javascript:history.back()" class="back-button">
+                ← Back to Marketplace
+            </a>
+            <h1 id="freelancerName">Freelancer Profile</h1>
+            <p id="freelancerTitle">View freelancer details and portfolio</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="profile-content">
+            
+            <div class="profile-sidebar">
+                <div class="profile-avatar" id="freelancerAvatar">
+                    👤
+                </div>
+                <h2 id="displayName">Loading...</h2>
+                <p id="displayDepartment" style="color: #666; margin-bottom: 20px;">Loading...</p>
+                
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="stat-value" id="completedProjects">0</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="stat-value" id="freelancerRating">5.0</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <h4 style="margin-bottom: 15px; color: #333;">Contact Information</h4>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <span id="freelancerEmail">Loading...</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📅</div>
+                        <span id="memberSince">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            
+    
+            <div class="profile-main">
+                
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>About Me</h3>
+                    </div>
+                    <p id="freelancerBio" style="color: #666; line-height: 1.6;">Loading...</p>
+                </div>
+                
+        
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>Skills & Expertise</h3>
+                    </div>
+                    <div class="skills-list" id="freelancerSkills">
+                        
+                        <p style="color: #666;">Loading skills...</p>
+                    </div>
+                </div>
+                
+                
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>Services Offered</h3>
+                    </div>
+                    <div id="freelancerServices">
+                        
+                        <p style="color: #666;">Loading services...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('token');
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+        if (!currentUser || !token) {
+            alert('Please login first.');
+            window.location.href = 'login.html';
+        }
+
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const freelancerId = urlParams.get('id');
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (freelancerId) {
+                loadFreelancerProfile(freelancerId);
+                loadFreelancerServices(freelancerId);
+            } else {
+                showNotification('Error', 'No freelancer specified', 'warning');
+                setTimeout(() => {
+                    window.location.href = 'marketplace.html';
+                }, 2000);
+            }
+        });
+
+        
+        function showNotification(title, message, type = 'info') {
+            const icons = {
+                success: '✅',
+                info: 'ℹ️',
+                warning: '⚠️'
+            };
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-icon">${icons[type]}</div>
+                <div class="notification-content">
+                    <div class="notification-title">${title}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+                <div class="notification-close" onclick="this.parentElement.remove()">✕</div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        async function loadFreelancerProfile(userId) {
+            try {
+                const response = await fetch(`http://localhost:5000/api/auth/profile/${userId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const user = data.user;
+                    document.getElementById('freelancerName').textContent = user.name || 'Freelancer';
+                    document.getElementById('displayName').textContent = user.name || 'Freelancer';
+                    document.getElementById('displayDepartment').textContent = user.department || 'Student';
+                    document.getElementById('freelancerAvatar').textContent = user.avatar || '👤';
+                    document.getElementById('freelancerBio').textContent = user.bio || 'No bio provided.';
+                    document.getElementById('freelancerEmail').textContent = user.email || 'No email provided';
+                    
+                    
+                    const joinDate = user.createdAt ? new Date(user.createdAt).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    }) : 'Recently';
+                    document.getElementById('memberSince').textContent = `Member since ${joinDate}`;
+                    
+                    
+                    const skillsContainer = document.getElementById('freelancerSkills');
+                    if (user.skills && user.skills.length > 0) {
+                        skillsContainer.innerHTML = user.skills.map(skill => 
+                            `<span class="skill-tag">${skill}</span>`
+                        ).join('');
+                    } else {
+                        skillsContainer.innerHTML = '<p style="color: #666;">No skills listed</p>';
+                    }
+                    
+                    
+                    document.getElementById('freelancerRating').textContent = user.rating || '5.0';
+                    document.getElementById('completedProjects').textContent = user.completedProjects || '0';
+                    
+                } else {
+                    showNotification('Error', 'Failed to load profile', 'warning');
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showNotification('Error', 'Could not connect to server', 'warning');
+            }
+        }
+
+        async function loadFreelancerServices(userId) {
+            try {
+                const response = await fetch(`http://localhost:5000/api/services/user/${userId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                const servicesContainer = document.getElementById('freelancerServices');
+                
+                if (data.success && data.services.length > 0) {
+                    servicesContainer.innerHTML = data.services.map(service => `
+                        <div class="service-item">
+                            <div class="service-header">
+                                <span class="service-title">${service.title}</span>
+                                <span class="service-price">KSh ${service.price}</span>
+                            </div>
+                            <p class="service-description">${service.description}</p>
+                            ${service.tags && service.tags.length > 0 ? `
+                                <div class="service-tags">
+                                    ${service.tags.map(tag => 
+                                        `<span class="skill-tag" style="font-size: 0.8rem;">${tag}</span>`
+                                    ).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('');
+                } else {
+                    servicesContainer.innerHTML = '<p style="color: #666;">No services listed yet.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading services:', error);
+                document.getElementById('freelancerServices').innerHTML = 
+                    '<p style="color: #666;">Could not load services.</p>';
+            }
+        }
+
+        function goBack() {
+            window.location.href = 'marketplace.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('token');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

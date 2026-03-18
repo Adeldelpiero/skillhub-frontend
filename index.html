@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillHub - Campus Freelance Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        .landing-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .landing-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.1"><polygon fill="white" points="100,100 200,50 300,100 400,50 500,100 600,50 700,100 800,50 900,100 1000,50 1000,150 900,200 800,150 700,200 600,150 500,200 400,150 300,200 200,150 100,200 0,150"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .btn-hero {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-hero-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-hero-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-hero-secondary:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .features-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 60px;
+            line-height: 1.6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .how-it-works {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonials {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f5576c;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .cta-section {
+            padding: 100px 0;
+            background: #333;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            animation: scaleIn 0.3s ease;
+            text-align: center;
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #999;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .owner-info {
+            margin: 2rem 0;
+        }
+
+        .owner-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .owner-title {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-number {
+            background: #f0f4ff;
+            padding: 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin: 1.5rem 0;
+        }
+
+        .contact-number span {
+            color: #667eea;
+        }
+
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background: #5a67d8;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-actions a {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .call-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .call-btn:hover {
+            background: #218838;
+            transform: scale(1.02);
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.02);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-hero {
+                width: 250px;
+                justify-content: center;
+            }
+            
+            .hero-stats {
+                gap: 30px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">SkillHub</div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#testimonials" class="nav-link">Success Stories</a>
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="signup.html" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="landing-hero">
+        <div class="container hero-content">
+            <div class="hero-badge">
+                🎓 Exclusive for University Students
+            </div>
+            <h1 class="hero-title">
+                Turn Your Campus Skills<br>Into Real Opportunities
+            </h1>
+            <p class="hero-subtitle">
+                Connect with fellow students, showcase your talents, and earn while you learn. 
+                SkillHub is your campus marketplace for freelance services and projects.
+            </p>
+            
+            <div class="hero-buttons">
+                <a href="signup.html" class="btn-hero btn-hero-primary">
+                    🚀 Start Freelancing
+                </a>
+                <a href="signup.html" class="btn-hero btn-hero-secondary">
+                    💼 Hire Talent
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Students Joined</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">KSh 2M+</div>
+                    <div class="stat-label">Earned by Students</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose SkillHub?</h2>
+            <p class="section-subtitle">
+                Designed specifically for students to learn, earn, and grow together
+            </p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3 class="feature-title">Earn Money</h3>
+                    <p class="feature-description">
+                        Get paid for your skills while still in school. From web development to graphic design, turn your talents into income.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3 class="feature-title">Build Experience</h3>
+                    <p class="feature-description">
+                        Gain real-world experience and build a professional portfolio that will impress future employers.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3 class="feature-title">Trusted Community</h3>
+                    <p class="feature-description">
+                        Work exclusively with verified MKU students. No strangers, just your campus community.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Quick & Easy</h3>
+                    <p class="feature-description">
+                        Simple setup, easy payments, and direct communication. Focus on what you do best.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">Safe & Secure</h3>
+                    <p class="feature-description">
+                        University-backed platform with secure transactions and admin support when you need it.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3 class="feature-title">Grow Together</h3>
+                    <p class="feature-description">
+                        Join a community of learners and creators. Get feedback, improve skills, and collaborate.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How SkillHub Works</h2>
+            <p class="section-subtitle">
+                Getting started is simple and takes just a few minutes
+            </p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 style="margin-bottom: 15px;">Create Your Profile</h3>
+                        <p style="color: #666;">Sign up and showcase your skills, portfolio, and experience to the MKU community.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 style="margin-bottom: 15px;">Offer or Find Services</h3>
+                        <p style="color: #666;">List your freelance services or find talented students for your projects.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 style="margin-bottom: 15px;">Collaborate & Earn</h3>
+                        <p style="color: #666;">Work together, deliver great results, and get paid for your skills.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Success Stories from Students</h2>
+            <p class="section-subtitle">
+                See how SkillHub is transforming student lives on campus
+            </p>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "SkillHub helped me earn KSh 45,000 in my first semester! I built websites for 3 different clubs while improving my coding skills."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JD</div>
+                        <div>
+                            <div style="font-weight: 600;">John Doe</div>
+                            <div style="opacity: 0.8;">Computer Science</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Found amazing designers for our club events at half the price we'd pay externally. The quality was exceptional!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SJ</div>
+                        <div>
+                            <div style="font-weight: 600;">Sarah Johnson</div>
+                            <div style="opacity: 0.8;">Entrepreneurship Club</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "As a writer, I've completed 12 projects through SkillHub. It's incredible to get paid for what I love doing!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EW</div>
+                        <div>
+                            <div style="font-weight: 600;">Emily Writer</div>
+                            <div style="opacity: 0.8;">Literature Student</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to Start Your Journey?</h2>
+            <p class="cta-subtitle">
+                Join hundreds of MKU students who are already turning their skills into opportunities
+            </p>
+            <div class="hero-buttons">
+                <a href="signup.html" class="btn-hero btn-hero-primary">
+                    🚀 Join SkillHub Today
+                </a>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.7;">
+                Already have an account? <a href="login.html" style="color: white; text-decoration: underline;">Sign in here</a>
+            </p>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SkillHub</h3>
+                    <p>Mount Kenya University's premier student freelance marketplace. Connect, collaborate, and grow with your campus community.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#testimonials">Success Stories</a>
+                    <a href="login.html">Login</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#" onclick="openHelpCenter()">Help Center</a>
+                    <a href="#" onclick="openContactModal()">Contact Us</a>
+                    <a href="#" onclick="openPrivacyPolicy()">Privacy Policy</a>
+                    <a href="#" onclick="openTermsOfService()">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SkillHub. All rights reserved. Mount Kenya University</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">Created by MUNGA MUNA</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <div id="contactModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeContactModal()">&times;</span>
+            <div class="modal-header">
+                <h2>Contact Owner</h2>
+                <p style="color: #666;">Reach out directly to MUNGA MUNA</p>
+            </div>
+            <div class="owner-info">
+                <div class="owner-name">MUNGA MUNA</div>
+                <div class="owner-title">Platform Owner & Developer</div>
+                <div class="contact-number">
+                    <span>📞</span> 0794117655
+                    <button class="copy-btn" onclick="copyNumber()">Copy</button>
+                </div>
+                <div class="contact-actions">
+                    <a href="tel:0794117655" class="call-btn">📞 Call Now</a>
+                    <a href="https://wa.me/254794117655" target="_blank" class="whatsapp-btn">💬 WhatsApp</a>
+                </div>
+            </div>
+            <p style="color: #999; font-size: 0.9rem; margin-top: 1rem;">
+                Available Monday - Friday, 9am - 6pm
+            </p>
+        </div>
+    </div>
+
+    
+    <div id="helpModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="modal-close" onclick="closeHelpModal()">&times;</span>
+            <div class="modal-header">
+                <h2>Help Center</h2>
+                <p style="color: #666;">Frequently Asked Questions</p>
+            </div>
+            <div style="text-align: left; margin: 1.5rem 0;">
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="color: #333; margin-bottom: 0.5rem;">❓ How do I create an account?</h3>
+                    <p style="color: #666;">Click on "Get Started" and fill in your details. Use your university email for verification.</p>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="color: #333; margin-bottom: 0.5rem;">❓ How do I submit a proposal?</h3>
+                    <p style="color: #666;">Browse projects in the marketplace and click "Submit Proposal" on any project you're interested in.</p>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="color: #333; margin-bottom: 0.5rem;">❓ How do I get paid?</h3>
+                    <p style="color: #666;">Payments are processed through M-Pesa. Ensure your phone number is verified in settings.</p>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="color: #333; margin-bottom: 0.5rem;">❓ I forgot my password</h3>
+                    <p style="color: #666;">Click "Forgot Password" on the login page to reset your password via email.</p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #e2e8f0; padding-top: 1rem;">
+                <p style="color: #667eea;">📧 Need more help? Contact support@skillhub.com</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="privacyModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 600px; max-height: 70vh; overflow-y: auto;">
+            <span class="modal-close" onclick="closePrivacyModal()">&times;</span>
+            <div class="modal-header">
+                <h2>Privacy Policy</h2>
+                <p style="color: #666;">Last updated: March 2025</p>
+            </div>
+            <div style="text-align: left;">
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">1. Information We Collect</h3>
+                <p style="color: #666; line-height: 1.6;">We collect information you provide directly to us, such as your name, email address, university, and profile information. We also collect data about your usage of the platform, including projects you post, services you offer, and communications with other users.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">2. How We Use Your Information</h3>
+                <p style="color: #666; line-height: 1.6;">We use your information to provide and improve our services, process transactions, communicate with you, and ensure the security of our platform. Your profile information is visible to other users as part of the marketplace experience.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">3. Information Sharing</h3>
+                <p style="color: #666; line-height: 1.6;">We do not sell your personal information. Information is shared with other users only as necessary for the functioning of the marketplace (e.g., your profile is visible to potential clients/freelancers).</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">4. Data Security</h3>
+                <p style="color: #666; line-height: 1.6;">We implement reasonable security measures to protect your information. However, no method of transmission over the Internet is 100% secure.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">5. Your Rights</h3>
+                <p style="color: #666; line-height: 1.6;">You may access, correct, or delete your personal information by logging into your account and visiting settings. You can also contact us directly for assistance.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">6. Contact Us</h3>
+                <p style="color: #666; line-height: 1.6;">If you have questions about this Privacy Policy, please contact MUNGA MUNA at 0794117655 or email privacy@skillhub.com.</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="termsModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 600px; max-height: 70vh; overflow-y: auto;">
+            <span class="modal-close" onclick="closeTermsModal()">&times;</span>
+            <div class="modal-header">
+                <h2>Terms of Service</h2>
+                <p style="color: #666;">Last updated: March 2025</p>
+            </div>
+            <div style="text-align: left;">
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">1. Acceptance of Terms</h3>
+                <p style="color: #666; line-height: 1.6;">By accessing or using SkillHub, you agree to be bound by these Terms. If you do not agree, you may not use our services.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">2. User Accounts</h3>
+                <p style="color: #666; line-height: 1.6;">You must be a student at Mount Kenya University to use this platform. You are responsible for maintaining the security of your account and for all activities that occur under your account.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">3. User Conduct</h3>
+                <p style="color: #666; line-height: 1.6;">You agree not to: violate any laws, infringe on intellectual property rights, post false or misleading information, harass other users, or attempt to gain unauthorized access to our systems.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">4. Payments and Fees</h3>
+                <p style="color: #666; line-height: 1.6;">SkillHub may charge fees for certain services. All payments are processed securely. You agree to pay all fees associated with your use of the platform.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">5. Intellectual Property</h3>
+                <p style="color: #666; line-height: 1.6;">You retain ownership of content you post. By posting, you grant SkillHub a license to display and distribute your content on the platform.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">6. Termination</h3>
+                <p style="color: #666; line-height: 1.6;">We may terminate or suspend your account for violations of these terms. You may terminate your account at any time through settings.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">7. Limitation of Liability</h3>
+                <p style="color: #666; line-height: 1.6;">SkillHub is provided "as is" without warranties. We are not liable for disputes between users or for any indirect damages.</p>
+                
+                <h3 style="color: #333; margin: 1.5rem 0 0.5rem;">8. Contact</h3>
+                <p style="color: #666; line-height: 1.6;">For questions about these Terms, contact MUNGA MUNA at 0794117655.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = 'white';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+
+        
+        function openContactModal() {
+            document.getElementById('contactModal').style.display = 'flex';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        
+        function openHelpCenter() {
+            document.getElementById('helpModal').style.display = 'flex';
+        }
+
+        function closeHelpModal() {
+            document.getElementById('helpModal').style.display = 'none';
+        }
+
+        
+        function openPrivacyPolicy() {
+            document.getElementById('privacyModal').style.display = 'flex';
+        }
+
+        function closePrivacyModal() {
+            document.getElementById('privacyModal').style.display = 'none';
+        }
+
+        
+        function openTermsOfService() {
+            document.getElementById('termsModal').style.display = 'flex';
+        }
+
+        function closeTermsModal() {
+            document.getElementById('termsModal').style.display = 'none';
+        }
+
+        
+        function copyNumber() {
+            navigator.clipboard.writeText('0794117655');
+            alert('Phone number copied to clipboard!');
+        }
+
+        
+        window.onclick = function(event) {
+            const contactModal = document.getElementById('contactModal');
+            const helpModal = document.getElementById('helpModal');
+            const privacyModal = document.getElementById('privacyModal');
+            const termsModal = document.getElementById('termsModal');
+            
+            if (event.target === contactModal) closeContactModal();
+            if (event.target === helpModal) closeHelpModal();
+            if (event.target === privacyModal) closePrivacyModal();
+            if (event.target === termsModal) closeTermsModal();
+        }
+    </script>
+</body>
+</html>

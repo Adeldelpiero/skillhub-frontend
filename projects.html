@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects - SkillHub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .projects-container {
+            min-height: 100vh;
+            background: #f8f9fa;
+            padding: 40px 0;
+        }
+        
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .project-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .project-tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            color: #666;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .project-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            font-weight: 600;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+        
+        .project-budget {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .project-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .project-meta {
+            display: flex;
+            gap: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .project-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-active { background: #e7f3ff; color: #667eea; }
+        .status-completed { background: #d4edda; color: #155724; }
+        
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .skill-tag {
+            background: #e7f3ff;
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin: 2px;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+            max-width: 400px;
+            border-left: 4px solid;
+        }
+
+        .notification.success {
+            border-left-color: #28a745;
+        }
+
+        .notification.success .notification-icon {
+            background: #28a745;
+        }
+
+        .notification.info {
+            border-left-color: #667eea;
+        }
+
+        .notification.info .notification-icon {
+            background: #667eea;
+        }
+
+        .notification.warning {
+            border-left-color: #ffc107;
+        }
+
+        .notification.warning .notification-icon {
+            background: #ffc107;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .notification-message {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .notification-close {
+            cursor: pointer;
+            color: #999;
+            font-size: 1.2rem;
+            padding: 4px;
+        }
+
+        .notification-close:hover {
+            color: #333;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+        }
+
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: scaleIn 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .modal-close {
+            cursor: pointer;
+            font-size: 24px;
+            color: #999;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .progress-input-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .progress-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        input[type=range] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #e9ecef;
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(102,126,234,0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .detail-row {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .detail-value {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .modal-progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .modal-progress-fill {
+            background: #667eea;
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .project-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">SkillHub</a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="marketplace.html" class="nav-link">Marketplace</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+                <button onclick="logout()" class="btn btn-secondary">Logout</button>
+            </div>  
+        </div>
+    </nav>
+
+    <div class="projects-container">
+        <div class="container">
+            <div class="projects-header">
+                <div>
+                    <h1>My Projects</h1>
+                    <p style="color: #666; margin: 0;">Track and manage your projects</p>
+                </div>
+                <button class="btn btn-primary" onclick="window.location.href='marketplace.html'">Find New Projects</button>
+            </div>
+
+            
+            <div class="project-tabs">
+                <button class="project-tab active" onclick="switchTab('pending')">⏳ Pending</button>
+                <button class="project-tab" onclick="switchTab('active')">🚀 Active</button>
+                <button class="project-tab" onclick="switchTab('completed')">✅ Completed</button>
+                <button class="project-tab" onclick="switchTab('all')">📋 All Projects</button>
+            </div>
+
+            <div id="projectsList">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📋</div>
+                    <h3>Loading projects...</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const token = localStorage.getItem('token');
+
+        if (!currentUser || !token) {
+            alert('Please login first.');
+            window.location.href = 'login.html';
+        }
+
+        let currentTab = 'pending';
+        let allProjects = [];
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProjects();
+        });
+
+        function loadProjects() {
+            
+            const saved = localStorage.getItem('myProjects');
+            
+            if (saved) {
+                allProjects = JSON.parse(saved);
+                console.log('Loaded projects:', allProjects);
+            } else {
+                allProjects = [];
+            }
+            
+            displayProjects();
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            
+    
+            document.querySelectorAll('.project-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            displayProjects();
+        }
+
+        function displayProjects() {
+            let filteredProjects = allProjects;
+            
+            if (currentTab !== 'all') {
+                filteredProjects = allProjects.filter(p => p.status === currentTab);
+            }
+
+            const container = document.getElementById('projectsList');
+            
+            if (filteredProjects.length === 0) {
+                let message = '';
+                if (currentTab === 'pending') {
+                    message = 'No pending projects. Browse the marketplace to find work!';
+                } else if (currentTab === 'active') {
+                    message = 'No active projects. Accept pending projects to start working!';
+                } else if (currentTab === 'completed') {
+                    message = 'No completed projects yet. Keep working!';
+                } else {
+                    message = 'No projects yet. Submit proposals from the marketplace!';
+                }
+                
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <h3>No ${currentTab.charAt(0).toUpperCase() + currentTab.slice(1)} Projects</h3>
+                        <p>${message}</p>
+                        <button class="btn btn-primary" onclick="window.location.href='marketplace.html'" style="margin-top: 20px;">
+                            Browse Marketplace
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredProjects.map(project => `
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">${project.title}</h3>
+                            <div class="project-meta">
+                                <span>👤 Client: ${project.client}</span>
+                                <span>📅 Deadline: ${new Date(project.deadline).toLocaleDateString()}</span>
+                                <span>🏷️ ${project.category || 'General'}</span>
+                            </div>
+                        </div>
+                        <div class="project-budget">KSh ${project.budget}</div>
+                    </div>
+                    
+                    <p class="project-description">${project.description}</p>
+                    
+                    ${project.skills && project.skills.length > 0 ? `
+                        <div style="margin: 15px 0;">
+                            ${project.skills.map(skill => 
+                                `<span class="skill-tag">${skill}</span>`
+                            ).join('')}
+                        </div>
+                    ` : ''}
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0;">
+                        <div style="flex: 1; margin-right: 20px;">
+                            <div style="background: #e9ecef; border-radius: 10px; height: 8px;">
+                                <div style="background: #667eea; height: 100%; border-radius: 10px; width: ${project.progress}%;"></div>
+                            </div>
+                            <div style="font-size: 0.9rem; color: #666; margin-top: 5px;">
+                                Progress: ${project.progress}%
+                            </div>
+                        </div>
+                        <span class="project-status status-${project.status}">
+                            ${project.status.charAt(0).toUpperCase() + project.status.slice(1)}
+                        </span>
+                    </div>
+                    
+                    <div class="project-actions">
+                        <button class="btn btn-primary" onclick="viewDetails(${project.id})">View Details</button>
+                        
+                        ${project.status === 'pending' ? `
+                            <button class="btn btn-success" onclick="acceptProject(${project.id})">Accept Project</button>
+                            <button class="btn btn-danger" onclick="declineProject(${project.id})">Decline</button>
+                        ` : ''}
+                        
+                        ${project.status === 'active' ? `
+                            <button class="btn btn-secondary" onclick="updateProgress(${project.id})">Update Progress</button>
+                            <button class="btn btn-success" onclick="completeProject(${project.id})">Mark Complete</button>
+                        ` : ''}
+                        
+                        ${project.status === 'completed' ? `
+                            <button class="btn btn-primary" onclick="viewDetails(${project.id})">View Summary</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        
+        function showNotification(title, message, type = 'success') {
+            const icons = {
+                success: '✅',
+                info: 'ℹ️',
+                warning: '⚠️'
+            };
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-icon">${icons[type]}</div>
+                <div class="notification-content">
+                    <div class="notification-title">${title}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+                <div class="notification-close" onclick="this.parentElement.remove()">✕</div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        
+        function showProjectModal(project) {
+            
+            const existing = document.querySelector('.modal-overlay');
+            if (existing) existing.remove();
+            
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>${project.title}</h2>
+                        <span class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="detail-row">
+                            <span class="detail-label">Client</span>
+                            <div class="detail-value">${project.client}</div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Budget</span>
+                            <div class="detail-value">KSh ${project.budget.toLocaleString()}</div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Deadline</span>
+                            <div class="detail-value">${new Date(project.deadline).toLocaleDateString()}</div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Status</span>
+                            <div class="detail-value">
+                                <span class="project-status status-${project.status}">
+                                    ${project.status.charAt(0).toUpperCase() + project.status.slice(1)}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Progress</span>
+                            <div class="modal-progress-bar">
+                                <div class="modal-progress-fill" style="width: ${project.progress}%;"></div>
+                            </div>
+                            <div style="text-align: center; margin-top: 5px;">${project.progress}% Complete</div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Description</span>
+                            <div class="detail-value">${project.description}</div>
+                        </div>
+                        
+                        ${project.skills && project.skills.length > 0 ? `
+                            <div class="detail-row">
+                                <span class="detail-label">Required Skills</span>
+                                <div class="detail-value">
+                                    ${project.skills.map(skill => 
+                                        `<span class="skill-tag">${skill}</span>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Close</button>
+                        ${project.status === 'active' ? `
+                            <button class="btn btn-primary" onclick="updateProgressModal(${project.id}); this.closest('.modal-overlay').remove()">Update Progress</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+
+        }
+        function updateProgressModal(projectId) {
+            const project = allProjects.find(p => p.id === projectId);
+            if (!project) return;
+            
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Update Progress</h2>
+                        <span class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="progress-input-container">
+                            <div class="progress-value" id="progressValue">${project.progress}%</div>
+                            <input type="range" id="progressSlider" min="0" max="100" value="${project.progress}" oninput="document.getElementById('progressValue').textContent = this.value + '%'">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                        <button class="btn btn-primary" onclick="saveProgress(${projectId}, document.getElementById('progressSlider').value); this.closest('.modal-overlay').remove()">Save Progress</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        
+        function saveProgress(projectId, progress) {
+            const project = allProjects.find(p => p.id === projectId);
+            if (project) {
+                project.progress = parseInt(progress);
+                saveProjects();
+                displayProjects();
+                showNotification('Progress Updated', `Project progress is now ${progress}%`, 'success');
+            }
+        }
+
+        function viewDetails(projectId) {
+            const project = allProjects.find(p => p.id === projectId);
+            if (project) {
+                showProjectModal(project);
+            }
+        }
+
+        function acceptProject(projectId) {
+            const project = allProjects.find(p => p.id === projectId);
+            if (project) {
+                project.status = 'active';
+                project.progress = 10;
+                saveProjects();
+                displayProjects();
+                showNotification('Project Accepted!', `You've started working on "${project.title}"`, 'success');
+            }
+        }
+
+        function declineProject(projectId) {
+            const project = allProjects.find(p => p.id === projectId);
+            if (project) {
+                
+                const modal = document.createElement('div');
+                modal.className = 'modal-overlay';
+                modal.innerHTML = `
+                    <div class="modal-content" style="max-width: 400px;">
+                        <div class="modal-header">
+                            <h2>Decline Project</h2>
+                            <span class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</span>
+                        </div>
+                        <div class="modal-body">
+                            <p>Are you sure you want to decline "${project.title}"?</p>
+                            <p style="color: #dc3545;">This action cannot be undone.</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                            <button class="btn btn-danger" onclick="confirmDecline(${projectId}); this.closest('.modal-overlay').remove()">Yes, Decline</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+        }
+
+        function confirmDecline(projectId) {
+            const project = allProjects.find(p => p.id === projectId);
+            const projectTitle = project ? project.title : 'Project';
+            allProjects = allProjects.filter(p => p.id !== projectId);
+            saveProjects();
+            displayProjects();
+            showNotification('Project Declined', `"${projectTitle}" has been removed from your list`, 'warning');
+        }
+
+        function updateProgress(projectId) {
+            updateProgressModal(projectId);
+        }
+
+        function completeProject(projectId) {
+            const project = allProjects.find(p => p.id === projectId);
+            if (project) {
+                
+                const modal = document.createElement('div');
+                modal.className = 'modal-overlay';
+                modal.innerHTML = `
+                    <div class="modal-content" style="max-width: 400px;">
+                        <div class="modal-header">
+                            <h2>Complete Project</h2>
+                            <span class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</span>
+                        </div>
+                        <div class="modal-body">
+                            <p>Congratulations on completing "${project.title}"!</p>
+                            <p>Mark this project as completed?</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                            <button class="btn btn-success" onclick="confirmComplete(${projectId}); this.closest('.modal-overlay').remove()">Yes, Complete</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+        }
+
+        function confirmComplete(projectId) {
+            const project = allProjects.find(p => p.id === projectId);
+            if (project) {
+                project.status = 'completed';
+                project.progress = 100;
+                saveProjects();
+                displayProjects();
+                showNotification('🎉 Project Completed!', `Great job on "${project.title}"`, 'success');
+            }
+        }
+
+        function saveProjects() {
+            localStorage.setItem('myProjects', JSON.stringify(allProjects));
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('token');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - SkillHub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            padding: 30px 0;
+        }
+        
+        .profile-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            height: fit-content;
+            text-align: center;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .profile-stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .edit-profile-btn {
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .profile-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            background: #e7f3ff;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .review-item {
+            border-bottom: 1px solid #e9ecef;
+            padding: 15px 0;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        
+        .avatar-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .avatar-option:hover {
+            transform: scale(1.1);
+            background: #f0f4ff !important;
+        }
+
+        .avatar-option.selected {
+            border-color: #667eea !important;
+            background: #f0f4ff !important;
+            transform: scale(1.1);
+        }
+
+    
+        .edit-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">SkillHub</a>
+          <div class="nav-links">
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="marketplace.html" class="nav-link">Marketplace</a>
+    <a href="profile.html" class="nav-link">Profile</a>
+    <button onclick="logout()" class="btn btn-secondary">Logout</button>
+</div>  
+        </div>
+    </nav>
+
+    <div class="profile-header">
+        <div class="container">
+            <h1>My Profile</h1>
+            <p>Manage your account and showcase your skills</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="profile-content">
+            
+            <div class="profile-sidebar">
+                <div class="profile-avatar" id="userAvatar">
+                    JD
+                </div>
+                <h2 id="userName">John Doe</h2>
+                <p id="userDepartment" style="color: #666; margin-bottom: 20px;">Computer Science</p>
+                
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="stat-value" id="completedProjects">12</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="stat-value" id="userRating">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary edit-profile-btn" onclick="toggleEditForm('basicInfo')">Edit Profile</button>
+            </div>
+            
+        
+            <div class="profile-main">
+                
+                <div class="profile-section" id="basicInfoSection">
+                    <div class="section-header">
+                        <h3>Basic Information</h3>
+                        <button class="btn btn-secondary" onclick="toggleEditForm('basicInfo')">Edit</button>
+                    </div>
+                    <div id="basicInfoDisplay">
+                        <p><strong>Name:</strong> <span id="displayName">John Doe</span></p>
+                        <p><strong>Department:</strong> <span id="displayDepartment">Computer Science</span></p>
+                    </div>
+                    <div class="edit-form" id="basicInfoForm" style="display: none;">
+                        <div class="form-group">
+                            <label for="editName">Full Name</label>
+                            <input type="text" id="editName" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="editDepartment">Department</label>
+                            <input type="text" id="editDepartment" placeholder="Enter your department">
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" onclick="saveBasicInfo()">Save Changes</button>
+                            <button class="btn btn-secondary" onclick="toggleEditForm('basicInfo')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="profile-section" id="aboutSection">
+                    <div class="section-header">
+                        <h3>About Me</h3>
+                        <button class="btn btn-secondary" onclick="toggleEditForm('about')">Edit</button>
+                    </div>
+                    <div id="aboutDisplay">
+                        <p id="userBio">Passionate full-stack developer with 2 years of experience building web applications. Currently in my final year of Computer Science at Mount Kenya University. I love creating solutions that make a difference.</p>
+                    </div>
+                    
+                    <div class="edit-form" id="aboutForm" style="display: none;">
+                        <div class="form-group">
+                            <label for="editBio">About Me</label>
+                            <textarea id="editBio" placeholder="Tell us about yourself, your experience, and what you're passionate about..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" onclick="saveAbout()">Save Changes</button>
+                            <button class="btn btn-secondary" onclick="toggleEditForm('about')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+                
+        
+                <div class="profile-section" id="skillsSection">
+                    <div class="section-header">
+                        <h3>Skills & Expertise</h3>
+                        <button class="btn btn-secondary" onclick="toggleEditForm('skills')">Edit</button>
+                    </div>
+                    <div id="skillsDisplay">
+                        <div class="skills-list" id="skillsList">
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="edit-form" id="skillsForm" style="display: none;">
+                        <div class="form-group">
+                            <label for="editSkills">Your Skills (comma separated)</label>
+                            <input type="text" id="editSkills" placeholder="e.g., Web Development, Graphic Design, Writing">
+                            <small style="color: #666;">Separate each skill with a comma</small>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" onclick="saveSkills()">Save Changes</button>
+                            <button class="btn btn-secondary" onclick="toggleEditForm('skills')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>Reviews & Ratings</h3>
+                    </div>
+                    <div id="reviewsList">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    const token = localStorage.getItem('token');
+
+    if (!currentUser || !token) {
+        alert('Please login first.');
+        window.location.href = 'login.html';
+    }
+
+    
+    const availableAvatars = ['👤', '👨‍💻', '👩‍💻', '🎨', '📚', '🔧', '💼', '🌟', '🚀', '🎯'];
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadUserProfile();
+        setupAvatarSelection();
+    });
+
+
+    async function loadUserProfile() {
+        try {
+            displayProfile(currentUser);
+        } catch (error) {
+            console.error('Error loading profile:', error);
+        }
+    }
+
+    function displayProfile(user) {
+        
+        document.getElementById('userName').textContent = user.name || 'Your Name';
+        document.getElementById('userDepartment').textContent = user.department || 'Your Department';
+        document.getElementById('userAvatar').textContent = user.avatar || '👤';
+        
+        
+        document.getElementById('displayName').textContent = user.name || 'Your Name';
+        document.getElementById('displayDepartment').textContent = user.department || 'Your Department';
+        document.getElementById('userBio').textContent = user.bio || 'Tell us about yourself...';
+        
+    
+        const skillsList = document.getElementById('skillsList');
+        if (user.skills && user.skills.length > 0) {
+            skillsList.innerHTML = user.skills.map(skill => `
+                <div class="skill-tag">${skill}</div>
+            `).join('');
+        } else {
+            skillsList.innerHTML = '<p style="color: #666;">No skills added yet. Click "Edit" to add your skills.</p>';
+        }
+
+        loadReviews(user);
+    }
+
+    
+    function setupAvatarSelection() {
+        const avatarContainer = document.createElement('div');
+        avatarContainer.innerHTML = `
+            <div style="margin: 20px 0;">
+                <h4>Choose Avatar:</h4>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0;">
+                    ${availableAvatars.map(avatar => `
+                        <div class="avatar-option" style="font-size: 2rem; cursor: pointer; padding: 10px; border: 2px solid #e9ecef; border-radius: 10px;" onclick="selectAvatar('${avatar}')">
+                            ${avatar}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        document.querySelector('.profile-sidebar').appendChild(avatarContainer);
+    }
+
+    
+    function selectAvatar(avatar) {
+        document.getElementById('userAvatar').textContent = avatar;
+        
+        document.querySelectorAll('.avatar-option').forEach(option => {
+            option.style.borderColor = '#e9ecef';
+            option.style.background = 'transparent';
+        });
+        
+        event.target.style.borderColor = '#667eea';
+        event.target.style.background = '#f0f4ff';
+        
+    
+        updateProfile({
+            avatar: avatar,
+            userId: currentUser.id
+        });
+    }
+
+    
+    function toggleEditForm(section) {
+        console.log('Toggling form for:', section);
+        
+        
+        const form = document.getElementById(section + 'Form');
+        const display = document.getElementById(section + 'Display');
+        
+        if (!form || !display) {
+            console.error('Form or display element not found for section:', section);
+            return;
+        }
+        
+        if (form.style.display === 'none') {
+    
+            form.style.display = 'block';
+            display.style.display = 'none';
+            
+            
+            if (section === 'basicInfo') {
+                document.getElementById('editName').value = currentUser.name || '';
+                document.getElementById('editDepartment').value = currentUser.department || '';
+            } else if (section === 'about') {
+                document.getElementById('editBio').value = currentUser.bio || '';
+            } else if (section === 'skills') {
+                document.getElementById('editSkills').value = currentUser.skills ? currentUser.skills.join(', ') : '';
+            }
+        } else {
+            
+            form.style.display = 'none';
+            display.style.display = 'block';
+        }
+    }
+
+    
+    function saveBasicInfo() {
+        const name = document.getElementById('editName').value;
+        const department = document.getElementById('editDepartment').value;
+        
+        if (!name.trim()) {
+            alert('Please enter your name');
+            return;
+        }
+        
+        
+        updateProfile({
+            name: name,
+            department: department,
+            userId: currentUser.id
+        }, 'basicInfo');
+    }
+
+    
+    function saveAbout() {
+        const bio = document.getElementById('editBio').value;
+        
+        
+        updateProfile({
+            bio: bio,
+            userId: currentUser.id
+        }, 'about');
+    }
+
+    
+    function saveSkills() {
+        const skills = document.getElementById('editSkills').value;
+        const skillsArray = skills.split(',').map(skill => skill.trim()).filter(skill => skill !== '');
+        
+        
+        updateProfile({
+            skills: skillsArray,
+            userId: currentUser.id
+        }, 'skills');
+    }
+
+    
+    async function updateProfile(profileData, section) {
+        try {
+            console.log('🔄 Saving profile data:', profileData);
+            
+            const response = await fetch('http://localhost:5000/api/auth/profile', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(profileData)
+            });
+
+            const data = await response.json();
+            console.log('📡 Save response:', data);
+
+            if (data.success) {
+        
+                localStorage.setItem('currentUser', JSON.stringify(data.user));
+                
+            
+                Object.assign(currentUser, data.user);
+                
+
+                updateDisplayWithoutClosingForm(data.user, section);
+                
+                console.log('✅ Changes saved successfully to database');
+                
+            } else {
+                console.error('❌ Save failed:', data.message);
+            }
+        } catch (error) {
+            console.error('❌ Profile update error:', error);
+        }
+    }
+
+    
+    function updateDisplayWithoutClosingForm(user, section) {
+        
+        document.getElementById('userName').textContent = user.name || 'Your Name';
+        document.getElementById('userDepartment').textContent = user.department || 'Your Department';
+        document.getElementById('userAvatar').textContent = user.avatar || '👤';
+        
+        
+        if (section === 'basicInfo') {
+            document.getElementById('displayName').textContent = user.name || 'Your Name';
+            document.getElementById('displayDepartment').textContent = user.department || 'Your Department';
+        } else if (section === 'about') {
+            document.getElementById('userBio').textContent = user.bio || 'Tell us about yourself...';
+        } else if (section === 'skills') {
+            const skillsList = document.getElementById('skillsList');
+            if (user.skills && user.skills.length > 0) {
+                skillsList.innerHTML = user.skills.map(skill => `
+                    <div class="skill-tag">${skill}</div>
+                `).join('');
+            } else {
+                skillsList.innerHTML = '<p style="color: #666;">No skills added yet. Click "Edit" to add your skills.</p>';
+            }
+        }
+        
+        
+        if (section === 'basicInfo') {
+            document.getElementById('editName').value = user.name || '';
+            document.getElementById('editDepartment').value = user.department || '';
+        } else if (section === 'about') {
+            document.getElementById('editBio').value = user.bio || '';
+    } else if (section === 'skills') {
+            document.getElementById('editSkills').value = user.skills ? user.skills.join(', ') : '';
+        }
+    }
+
+    function loadReviews(user) {
+        
+        const reviews = [
+            { 
+                user: 'Sarah Johnson', 
+                rating: 5, 
+                comment: 'Excellent work! Delivered exactly what we needed ahead of schedule.', 
+                date: '2024-01-15' 
+            },
+            { 
+                user: 'Alex Thompson', 
+                rating: 4, 
+                comment: 'Good communication and quality work. Would hire again!', 
+                date: '2024-01-10' 
+            }
+        ];
+        
+        document.getElementById('reviewsList').innerHTML = reviews.map(review => `
+            <div class="review-item">
+                <div class="review-header">
+                    <div>
+                        <strong>${review.user}</strong>
+                        <div class="service-rating">⭐ ${review.rating}.0</div>
+                    </div>
+                    <div style="color: #666; font-size: 0.9rem;">${review.date}</div>
+                </div>
+                <p style="color: #666; margin: 0;">"${review.comment}"</p>
+            </div>
+        `).join('');
+    }
+
+    function logout() {
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

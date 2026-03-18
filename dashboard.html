@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SkillHub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f8fafc;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;  /* Add this line */
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+}
+        
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: #f7fafc;
+            color: #667eea;
+        }
+
+        .nav-link.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary {
+            background: #edf2f7;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+
+        .profile-card {
+            text-align: center;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #f0f4f8;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-large {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            border: 4px solid white;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .profile-card h2 {
+            font-size: 1.5rem;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: #e9f0ff;
+            color: #667eea;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.8rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            text-decoration: none;
+            color: #4a5568;
+            border-radius: 16px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar-nav a:hover {
+            background: #f0f5ff;
+            color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .sidebar-nav a.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .sidebar-nav i {
+            font-size: 1.3rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 24px;
+            padding: 2.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path fill="rgba(255,255,255,0.1)" d="M45,-62.5C58.1,-53.7,68.6,-40.1,74.3,-24.3C80,-8.5,80.9,9.5,74.1,25.1C67.3,40.7,52.8,53.9,36.8,62.3C20.8,70.7,3.4,74.3,-13.6,71.7C-30.6,69.1,-47.2,60.3,-60.2,47.3C-73.2,34.3,-82.6,17.1,-83.2,-0.4C-83.8,-17.9,-75.6,-35.8,-62.5,-47.7C-49.4,-59.6,-31.4,-65.5,-14.1,-65.7C3.2,-65.9,19.9,-60.3,45,-62.5Z" transform="translate(100 100)" /></svg>');
+            background-size: cover;
+            opacity: 0.2;
+        }
+
+        .welcome-banner h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .welcome-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .date-badge {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Stats Cards - Simple and Beautiful */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-info p {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        /* Quick Actions Grid */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .action-card:hover .action-icon {
+            background: white;
+            color: #667eea;
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            background: #f0f5ff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .action-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .action-card p {
+            color: #718096;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .action-card:hover p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Recent Activity Feed */
+        .activity-feed {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feed-header h3 {
+            font-size: 1.3rem;
+            color: #1a202c;
+            font-weight: 600;
+        }
+
+        .feed-header a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feed-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #f0f4f8;
+        }
+
+        .feed-item:last-child {
+            border-bottom: none;
+        }
+
+        .feed-avatar {
+            width: 45px;
+            height: 45px;
+            background: #f0f5ff;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-size: 1.3rem;
+        }
+
+        .feed-content {
+            flex: 1;
+        }
+
+        .feed-content strong {
+            color: #1a202c;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .feed-content p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .feed-time {
+            color: #a0aec0;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-banner .date-badge {
+                position: static;
+                margin-top: 1rem;
+                display: inline-block;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #a0aec0;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo">SkillHub</a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="marketplace.html" class="nav-link">Marketplace</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <div class="dashboard-grid">
+            <!-- Sidebar - Keep this exactly as is -->
+            <div class="sidebar">
+                <div class="profile-card">
+                    <div class="avatar-large" id="sidebarAvatar">👤</div>
+                    <h2 id="sidebarName">Loading...</h2>
+                    <span class="profile-badge" id="sidebarRole">Loading...</span>
+                </div>
+                
+                <ul class="sidebar-nav">
+                    <li><a href="dashboard.html" class="active"><i>📊</i> Overview</a></li>
+                    <li><a href="profile.html"><i>👤</i> My Profile</a></li>
+                    <li><a href="services.html" id="servicesLink"><i>💼</i> My Services</a></li>
+                    <li><a href="projects.html"><i>📋</i> My Projects</a></li>
+                    <li><a href="settings.html"><i>⚙️</i> Settings</a></li>
+                </ul>
+            </div>
+
+            <!-- Main Content - New Design -->
+            <div class="main-content">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="date-badge">
+                        📅 <span id="currentDate"></span>
+                    </div>
+                    <h1 id="welcomeMessage">Welcome back!</h1>
+                    <p id="welcomeText">Ready to make progress today?</p>
+                </div>
+
+                <!-- Stats Cards - Simple Placeholders -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">🚀</div>
+                        <div class="stat-info">
+                            <h3>Ready</h3>
+                            <p>To start working</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <h3>Your</h3>
+                            <p>Success journey</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💫</div>
+                        <div class="stat-info">
+                            <h3>Begins</h3>
+                            <p>Right here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions Grid -->
+                <div class="actions-grid">
+                    <div class="action-card" onclick="window.location.href='marketplace.html'">
+                        <div class="action-icon">🔍</div>
+                        <h4>Browse Marketplace</h4>
+                        <p>Find new opportunities</p>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='services.html'">
+                        <div class="action-icon">💼</div>
+                        <h4>Manage Services</h4>
+                        <p>Showcase your skills</p>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='projects.html'">
+                        <div class="action-icon">📋</div>
+                        <h4>View Projects</h4>
+                        <p>Track your progress</p>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='profile.html'">
+                        <div class="action-icon">👤</div>
+                        <h4>Update Profile</h4>
+                        <p>Keep info current</p>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Feed -->
+                <div class="activity-feed">
+                    <div class="feed-header">
+                        <h3>✨ Recent Activity</h3>
+                        <a href="projects.html">View all →</a>
+                    </div>
+                    
+                    <div id="recentActivity">
+                        <div class="feed-item">
+                            <div class="feed-avatar">👋</div>
+                            <div class="feed-content">
+                                <strong>Welcome to SkillHub!</strong>
+                                <p>Your dashboard is ready</p>
+                            </div>
+                            <div class="feed-time">Now</div>
+                        </div>
+                        <div class="feed-item">
+                            <div class="feed-avatar">🚀</div>
+                            <div class="feed-content">
+                                <strong>Start exploring</strong>
+                                <p>Check out the marketplace</p>
+                            </div>
+                            <div class="feed-time">Now</div>
+                        </div>
+                        <div class="feed-item">
+                            <div class="feed-avatar">💡</div>
+                            <div class="feed-content">
+                                <strong>Complete your profile</strong>
+                                <p>Add your skills and bio</p>
+                            </div>
+                            <div class="feed-time">Now</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get user data
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const token = localStorage.getItem('token');
+
+        if (!currentUser || !token) {
+            window.location.href = 'login.html';
+        }
+
+        // Update sidebar with user info
+        function updateUserInfo() {
+            const userName = currentUser.name || currentUser.email.split('@')[0];
+            const isClient = currentUser.role === 'client';
+            
+            document.getElementById('sidebarName').textContent = userName;
+            document.getElementById('sidebarAvatar').textContent = getUserInitials(userName);
+            document.getElementById('sidebarRole').textContent = isClient ? 'Client' : 'Freelancer';
+            document.getElementById('welcomeMessage').textContent = `Welcome back, ${userName}!`;
+            
+            // Update services link based on role
+            document.getElementById('servicesLink').innerHTML = isClient ? 
+                '<i>📋</i> My Posted Projects' : 
+                '<i>💼</i> My Services';
+        }
+
+        // Get user initials
+        function getUserInitials(name) {
+            if (!name) return '👤';
+            return name.split(' ').map(n => n[0]).join('').toUpperCase() || '👤';
+        }
+
+        // Format current date
+        function updateDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', options);
+        }
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('token');
+            window.location.href = 'index.html';
+        });
+
+        // Initialize
+        updateUserInfo();
+        updateDate();
+    </script>
+</body>
+</html>

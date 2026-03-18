@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillHub Marketplace - Find Amazing Talent</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafc;
+            color: #1e293b;
+        }
+
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f1f5f9;
+            color: #3b82f6;
+        }
+
+        .nav-link.active {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        
+        .marketplace-hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 80px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .marketplace-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .marketplace-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #94a3b8;
+        }
+
+        .hero-badge span {
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+       .marketplace-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    background-clip: text;  
+    -webkit-text-fill-color: transparent;
+}
+        
+
+        .marketplace-hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        
+        .tabs-container {
+            max-width: 1400px;
+            margin: -40px auto 40px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: fit-content;
+            margin: 0 auto;
+            border: 1px solid #e2e8f0;
+        }
+
+        .tab {
+            padding: 0.8rem 2rem;
+            border: none;
+            background: transparent;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab:hover {
+            color: #3b82f6;
+            background: #f8fafc;
+        }
+
+        .tab.active {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+        }
+
+        
+        .content-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        
+        .modern-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f1f5f9;
+            position: relative;
+            top: 0;
+        }
+
+        .modern-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+        }
+
+        .card-image {
+            height: 200px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(59, 130, 246, 0.2), transparent 70%);
+        }
+
+        .card-image span {
+            font-size: 4rem;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+        }
+
+        .card-content {
+            padding: 1.8rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.4;
+        }
+
+        .card-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #3b82f6;
+            background: #eff6ff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-size: 1.1rem;
+        }
+
+       .card-description {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;  
+    -webkit-box-orient: vertical;
+    box-orient: vertical;  
+    overflow: hidden;
+}
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tag {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .skill-tag:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1.2rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .provider-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .provider-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
+        }
+
+        .provider-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .provider-name {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.95rem;
+        }
+
+        .provider-role {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e2e8f0;
+            color: #475569;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        
+        .freelancer-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .freelancer-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            border: 4px solid white;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .freelancer-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.3rem;
+        }
+
+        .freelancer-dept {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .freelancer-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .freelancer-skill {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .freelancer-member-since {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin: 1rem 0 1.5rem;
+        }
+
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            animation: scaleIn 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            cursor: pointer;
+            font-size: 2rem;
+            color: #94a3b8;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-row {
+            margin-bottom: 1.2rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 16px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 0.3rem;
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            color: #1e293b;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f1f5f9;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        
+        .loading-spinner {
+            text-align: center;
+            padding: 5rem;
+            grid-column: 1/-1;
+        }
+
+        .loading-spinner::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 50px;
+            margin: 20px auto;
+            border: 3px solid #e2e8f0;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 5rem;
+            grid-column: 1/-1;
+            color: #94a3b8;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin: 1rem 0;
+        }
+
+        
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            border-left: 4px solid;
+            max-width: 400px;
+        }
+
+        .notification.success {
+            border-left-color: #10b981;
+        }
+
+        .notification.success .notification-icon {
+            background: #10b981;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            color: #1e293b;
+        }
+
+        .notification-message {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .notification-close {
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        
+        @media (max-width: 768px) {
+            .marketplace-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .marketplace-hero p {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+                width: 100%;
+                border-radius: 20px;
+            }
+            
+            .tab {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+            
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo">SkillHub</a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="marketplace.html" class="nav-link active">Marketplace</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+                <button onclick="logout()" class="btn btn-secondary">Logout</button>
+            </div>  
+        </div>
+    </nav>
+
+    
+    <section class="marketplace-hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                🔥 <span>500+</span> talented freelancers ready to work
+            </div>
+            <h1>Find your perfect match<br>for your next project</h1>
+            <p>Connect with skilled students from Mount Kenya University</p>
+        </div>
+    </section>
+
+    
+    <div class="tabs-container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('services')">
+                <span>💼</span> Services
+            </button>
+            <button class="tab" onclick="switchTab('projects')">
+                <span>📋</span> Projects
+            </button>
+            <button class="tab" onclick="switchTab('freelancers')">
+                <span>👥</span> Freelancers
+            </button>
+        </div>
+    </div>
+
+    
+    <div class="content-grid">
+        
+        <div id="servicesTab" class="tab-content">
+            <div class="cards-grid" id="servicesGrid">
+                <div class="loading-spinner">Loading amazing services...</div>
+            </div>
+        </div>
+
+        
+        <div id="projectsTab" class="tab-content" style="display: none;">
+            <div class="cards-grid" id="projectsGrid">
+                <div class="loading-spinner">Loading exciting projects...</div>
+            </div>
+        </div>
+
+        
+        <div id="freelancersTab" class="tab-content" style="display: none;">
+            <div class="cards-grid" id="freelancersGrid">
+                <div class="loading-spinner">Finding talented freelancers...</div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="serviceModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Service Details</h2>
+                <span class="modal-close" onclick="closeServiceModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeServiceModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const token = localStorage.getItem('token');
+
+        if (!currentUser || !token) {
+            window.location.href = 'login.html';
+        }
+
+        
+        const marketplaceProjects = [
+            {
+                id: 1,
+                title: "Entrepreneurship Club Website",
+                description: "Modern website with event calendar and member registration",
+                budget: 6000,
+                category: "web-development",
+                deadline: "2025-12-15",
+                client: { 
+                    name: "Entrepreneurship Club", 
+                    department: "Business School",
+                    email: "entrepreneurship@mku.ac.ke" 
+                },
+                skills: ["React", "Node.js", "MongoDB"],
+                image: "🌐"
+            },
+            {
+                id: 2,
+                title: "Research Data Analysis",
+                description: "Statistical analysis for research paper using SPSS/R",
+                budget: 3000,
+                category: "writing",
+                deadline: "2025-12-10",
+                client: { 
+                    name: "Research Student", 
+                    department: "Public Health",
+                    email: "research@mku.ac.ke" 
+                },
+                skills: ["SPSS", "Statistics", "Data Analysis"],
+                image: "📊"
+            },
+            {
+                id: 3,
+                title: "Campus Events Mobile App",
+                description: "React Native app with push notifications",
+                budget: 10000,
+                category: "mobile-development",
+                deadline: "2025-12-20",
+                client: { 
+                    name: "Student Union", 
+                    department: "University",
+                    email: "studentunion@mku.ac.ke" 
+                },
+                skills: ["React Native", "Firebase", "UI/UX"],
+                image: "📱"
+            },
+            {
+                id: 4,
+                title: "Business Plan Writing",
+                description: "Professional business plan with market research",
+                budget: 4000,
+                category: "writing",
+                deadline: "2025-12-08",
+                client: { 
+                    name: "Startup Founder", 
+                    department: "Entrepreneurship",
+                    email: "startup@mku.ac.ke" 
+                },
+                skills: ["Business Writing", "Market Research", "Financial Analysis"],
+                image: "📈"
+            },
+            {
+                id: 5,
+                title: "Logo Design for Tech Society",
+                description: "Modern logo with multiple concepts",
+                budget: 2500,
+                category: "graphic-design",
+                deadline: "2025-12-05",
+                client: { 
+                    name: "Tech Society", 
+                    department: "Computer Science",
+                    email: "techsociety@mku.ac.ke" 
+                },
+                skills: ["Logo Design", "Branding", "Adobe Illustrator"],
+                image: "🎨"
+            },
+            {
+                id: 6,
+                title: "Python Programming Tutoring",
+                description: "5 sessions teaching programming basics",
+                budget: 2000,
+                category: "tutoring",
+                deadline: "2025-12-12",
+                client: { 
+                    name: "Student Group", 
+                    department: "Various",
+                    email: "students@mku.ac.ke" 
+                },
+                skills: ["Python", "Teaching", "Programming"],
+                image: "👨‍🏫"
+            }
+        ];
+
+    
+        let allServices = [];
+        let filteredServices = [];
+        let allFreelancers = [];
+        let filteredFreelancers = [];
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            showLoadingSpinners();
+            loadServicesFromBackend();
+            loadFreelancersFromBackend();
+            loadProjects();
+        });
+
+        function showLoadingSpinners() {
+            document.getElementById('servicesGrid').innerHTML = '<div class="loading-spinner">Loading amazing services...</div>';
+            document.getElementById('projectsGrid').innerHTML = '<div class="loading-spinner">Loading exciting projects...</div>';
+            document.getElementById('freelancersGrid').innerHTML = '<div class="loading-spinner">Finding talented freelancers...</div>';
+        }
+
+        
+        async function loadServicesFromBackend() {
+            try {
+                const response = await fetch('http://localhost:5000/api/services', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    allServices = data.services || [];
+                    displayServices(allServices);
+                } else {
+                    document.getElementById('servicesGrid').innerHTML = '<div class="empty-state">❌ Failed to load services</div>';
+                }
+            } catch (error) {
+                console.log('Using demo services');
+                loadDemoServices();
+            }
+        }
+
+        function displayServices(services) {
+            const grid = document.getElementById('servicesGrid');
+            
+            if (!services?.length) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <span style="font-size: 3rem;">💼</span>
+                        <h3>No Services Yet</h3>
+                        <p>Be the first to create a service!</p>
+                        <button class="btn btn-primary" onclick="window.location.href='services.html'" style="margin-top: 1.5rem;">
+                            Create Your First Service
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = services.map(service => `
+                <div class="modern-card">
+                    <div class="card-image">
+                        <span>${getServiceIcon(service.category)}</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">${service.title}</h3>
+                            <span class="card-price">KSh ${service.price?.toLocaleString()}</span>
+                        </div>
+                        <p class="card-description">${service.description}</p>
+                        
+                        ${service.tags?.length ? `
+                            <div class="skills-tags">
+                                ${service.tags.map(tag => `<span class="skill-tag">${tag}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                        
+                        <div class="card-footer">
+                            <div class="provider-info">
+                                <div class="provider-avatar">
+                                    ${service.provider?.email?.charAt(0).toUpperCase() || 'U'}
+                                </div>
+                                <div class="provider-details">
+                                    <span class="provider-name">${service.provider?.email?.split('@')[0] || 'Student'}</span>
+                                    <span class="provider-role">${service.provider?.department || 'Freelancer'}</span>
+                                </div>
+                            </div>
+                            <button class="btn-outline" onclick="viewServiceDetails('${service._id}')">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewServiceDetails(serviceId) {
+            const service = allServices.find(s => s._id === serviceId);
+            if (!service) return;
+            
+            const modal = document.getElementById('serviceModal');
+            const modalBody = document.getElementById('modalBody');
+            document.getElementById('modalTitle').textContent = service.title;
+            
+            modalBody.innerHTML = `
+                <div class="detail-row">
+                    <span class="detail-label">Description</span>
+                    <div class="detail-value">${service.description}</div>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Price</span>
+                    <div class="detail-value">KSh ${service.price?.toLocaleString()}</div>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Category</span>
+                    <div class="detail-value">${formatCategory(service.category)}</div>
+                </div>
+                
+                ${service.tags?.length ? `
+                    <div class="detail-row">
+                        <span class="detail-label">Skills & Tags</span>
+                        <div class="detail-value">
+                            ${service.tags.map(tag => `<span class="skill-tag" style="margin-right: 0.5rem;">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+                
+                <div class="detail-row">
+                    <span class="detail-label">Provider</span>
+                    <div class="detail-value">
+                        <strong>${service.provider?.email?.split('@')[0] || 'Student'}</strong><br>
+                        ${service.provider?.department || 'Freelancer'}
+                    </div>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Contact</span>
+                    <div class="detail-value">${service.provider?.email || 'Email not available'}</div>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeServiceModal() {
+            document.getElementById('serviceModal').style.display = 'none';
+        }
+
+        
+        async function loadFreelancersFromBackend() {
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/freelancers', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    allFreelancers = data.freelancers || [];
+                    displayFreelancers(allFreelancers);
+                } else {
+                    document.getElementById('freelancersGrid').innerHTML = '<div class="empty-state">❌ Failed to load freelancers</div>';
+                }
+            } catch (error) {
+                console.log('Using demo freelancers');
+                loadDemoFreelancers();
+            }
+        }
+
+        function displayFreelancers(freelancers) {
+            const grid = document.getElementById('freelancersGrid');
+            
+            if (!freelancers?.length) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <span style="font-size: 3rem;">👥</span>
+                        <h3>No Freelancers Yet</h3>
+                        <p>Be the first freelancer on SkillHub!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = freelancers.map(freelancer => `
+                <div class="modern-card freelancer-card">
+                    <div class="freelancer-avatar-large">
+                        ${freelancer.avatar || getInitials(freelancer.name || freelancer.email)}
+                    </div>
+                    <h3 class="freelancer-name">${freelancer.name || 'New Freelancer'}</h3>
+                    <p class="freelancer-dept">${freelancer.department || 'Student'}</p>
+                    
+                    <div class="freelancer-skills">
+                        ${freelancer.skills?.length ? 
+                            freelancer.skills.map(skill => 
+                                `<span class="freelancer-skill">${skill}</span>`
+                            ).join('') 
+                            : '<span class="freelancer-skill">No skills listed</span>'
+                        }
+                    </div>
+                    
+                    <p class="freelancer-member-since">
+                        Member since ${freelancer.createdAt ? new Date(freelancer.createdAt).toLocaleDateString() : 'Recently'}
+                    </p>
+                    
+                    <button class="btn-primary" style="width: 100%;" onclick="viewFreelancerProfile('${freelancer.id}')">
+                        View Profile
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        
+        function loadProjects() {
+            setTimeout(() => {
+                const grid = document.getElementById('projectsGrid');
+                grid.innerHTML = marketplaceProjects.map(project => `
+                    <div class="modern-card">
+                        <div class="card-image" style="background: linear-gradient(135deg, #1e293b, #0f172a);">
+                            <span>${project.image}</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-header">
+                                <h3 class="card-title">${project.title}</h3>
+                                <span class="card-price">KSh ${project.budget.toLocaleString()}</span>
+                            </div>
+                            <p class="card-description">${project.description}</p>
+                            
+                            <div class="skills-tags">
+                                ${project.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                            </div>
+                            
+                            <div style="margin: 1rem 0; color: #64748b; font-size: 0.9rem;">
+                                ⏱️ Deadline: ${new Date(project.deadline).toLocaleDateString()}
+                            </div>
+                            
+                            <div class="card-footer">
+                                <div class="provider-info">
+                                    <div class="provider-avatar">
+                                        ${project.client.name.charAt(0)}
+                                    </div>
+                                    <div class="provider-details">
+                                        <span class="provider-name">${project.client.name}</span>
+                                        <span class="provider-role">${project.client.department}</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary" onclick="submitProposal(${project.id}, this)">
+                                    Submit Proposal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }, 500);
+        }
+
+        
+        function submitProposal(projectId, button) {
+            const project = marketplaceProjects.find(p => p.id === projectId);
+            if (!project) return;
+            
+            const originalText = button.innerText;
+            button.innerText = 'Adding...';
+            button.disabled = true;
+            
+            const myNewProject = {
+                id: Date.now(),
+                title: project.title,
+                description: project.description,
+                budget: project.budget,
+                category: project.category,
+                status: "pending",
+                client: project.client.name,
+                clientEmail: project.client.email,
+                deadline: project.deadline,
+                progress: 0,
+                created: new Date().toISOString(),
+                skills: project.skills || []
+            };
+            
+            const existingProjects = JSON.parse(localStorage.getItem('myProjects')) || [];
+            existingProjects.push(myNewProject);
+            localStorage.setItem('myProjects', JSON.stringify(existingProjects));
+            
+            setTimeout(() => {
+                showNotification('✅ Proposal Submitted!', `"${project.title}" added to your projects`);
+                
+                button.innerText = '✅ Added!';
+                button.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.background = 'linear-gradient(135deg, #3b82f6, #8b5cf6)';
+                    button.disabled = false;
+                }, 2000);
+            }, 500);
+        }
+
+        
+        function showNotification(title, message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification success';
+            notification.innerHTML = `
+                <div class="notification-icon">✅</div>
+                <div class="notification-content">
+                    <div class="notification-title">${title}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+                <div class="notification-close" onclick="this.parentElement.remove()">✕</div>
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        
+        function getServiceIcon(category) {
+            const icons = {
+                'web-development': '💻',
+                'graphic-design': '🎨',
+                'writing': '✍️',
+                'mobile-development': '📱',
+                'digital-marketing': '📈',
+                'video-editing': '🎬',
+                'tutoring': '📚',
+                'other': '🔧'
+            };
+            return icons[category] || '💼';
+        }
+
+        function getInitials(name) {
+            if (!name) return '👤';
+            return name.split(' ').map(n => n[0]).join('').toUpperCase() || '👤';
+        }
+
+        function formatCategory(category) {
+            if (!category) return 'Other';
+            return category.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        }
+
+        
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(tabName + 'Tab').style.display = 'block';
+        }
+
+        
+        function viewFreelancerProfile(freelancerId) {
+            if (!freelancerId) {
+                showNotification('Error', 'Freelancer ID not found');
+                return;
+            }
+            window.location.href = `public-profile.html?id=${freelancerId}`;
+        }
+
+        
+        function loadDemoServices() {
+            const demoServices = [
+                {
+                    _id: 'demo1',
+                    title: "Website Development",
+                    description: "Modern responsive websites with React. I'll build you a fast, beautiful website that works on all devices. Includes 3 revisions and free hosting setup.",
+                    price: 15000,
+                    category: "web-development",
+                    tags: ["react", "node.js", "responsive"],
+                    provider: { email: "john.doe@mku.ac.ke", department: "Computer Science" }
+                },
+                {
+                    _id: 'demo2',
+                    title: "Logo Design",
+                    description: "Professional logo design with multiple concepts. Get 5 unique logo concepts, unlimited revisions, and all source files. Perfect for startups and clubs.",
+                    price: 5000,
+                    category: "graphic-design",
+                    tags: ["illustrator", "branding", "creative"],
+                    provider: { email: "sarah.design@mku.ac.ke", department: "Graphic Design" }
+                },
+                {
+                    _id: 'demo3',
+                    title: "Academic Writing & Editing",
+                    description: "Professional editing for essays, research papers, and theses. I'll check grammar, structure, and formatting. Turnaround within 24 hours.",
+                    price: 3000,
+                    category: "writing",
+                    tags: ["editing", "proofreading", "academic"],
+                    provider: { email: "emily.write@mku.ac.ke", department: "Literature" }
+                },
+                {
+                    _id: 'demo4',
+                    title: "Mobile App Development",
+                    description: "React Native app development for iOS and Android. From concept to app store deployment. Includes 2 months of support.",
+                    price: 25000,
+                    category: "mobile-development",
+                    tags: ["react-native", "firebase", "mobile"],
+                    provider: { email: "david.dev@mku.ac.ke", department: "Software Engineering" }
+                }
+            ];
+            displayServices(demoServices);
+        }
+
+        function loadDemoFreelancers() {
+            const demoFreelancers = [
+                { 
+                    id: 'demo1',
+                    email: "john.doe@mku.ac.ke", 
+                    name: "John Doe", 
+                    department: "Computer Science", 
+                    skills: ["React", "Node.js", "MongoDB", "TypeScript"], 
+                    avatar: "👨‍💻",
+                    createdAt: new Date()
+                },
+                { 
+                    id: 'demo2',
+                    email: "sarah.design@mku.ac.ke", 
+                    name: "Sarah Creative", 
+                    department: "Graphic Design", 
+                    skills: ["Logo Design", "UI/UX", "Branding", "Adobe Suite"], 
+                    avatar: "🎨",
+                    createdAt: new Date()
+                },
+                { 
+                    id: 'demo3',
+                    email: "emily.write@mku.ac.ke", 
+                    name: "Emily Writer", 
+                    department: "Literature", 
+                    skills: ["Content Writing", "Editing", "Research", "APA/MLA"], 
+                    avatar: "✍️",
+                    createdAt: new Date()
+                },
+                { 
+                    id: 'demo4',
+                    email: "david.dev@mku.ac.ke", 
+                    name: "David Mobile", 
+                    department: "Software Engineering", 
+                    skills: ["React Native", "Firebase", "iOS", "Android"], 
+                    avatar: "📱",
+                    createdAt: new Date()
+                }
+            ];
+            displayFreelancers(demoFreelancers);
+        }
+
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('token');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
